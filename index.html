@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'École Sénégalaise au Sommet de sa Transformation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --vert-emeraude: #047857;
+            --vert-fonce: #064e3b;
+            --jaune-or: #f59e0b;
+            --rouge-action: #dc2626;
+            --blanc: #ffffff;
+            --noir: #111827;
+            --gris: #6b7280;
+            --gris-clair: #f3f4f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--noir);
+            background-color: var(--gris-clair);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--vert-emeraude) 0%, var(--vert-fonce) 100%);
+            color: var(--blanc);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: var(--jaune-or);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--vert-fonce);
+            font-size: 1.5rem;
+        }
+
+        .title-marquee {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .title-marquee h1 {
+            font-size: 1.2rem;
+            animation: scroll 20s linear infinite;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--blanc);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--jaune-or);
+        }
+
+        /* Flash Info Bandeau */
+        .flash-info {
+            background: var(--rouge-action);
+            color: var(--blanc);
+            text-align: center;
+            padding: 0.8rem;
+            margin-top: 80px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { background-color: var(--rouge-action); }
+            50% { background-color: #b91c1c; }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(4, 120, 87, 0.9), rgba(6, 78, 59, 0.9)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23047857" width="1200" height="600"/><text x="50%" y="50%" font-size="60" fill="white" text-anchor="middle" dominant-baseline="middle">🏫 Enseignement au Sénégal</text></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--blanc);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 2rem;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            line-height: 1.2;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--jaune-or);
+            font-weight: 300;
+        }
+
+        .hero-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Sections */
+        section {
+            background: var(--blanc);
+            margin: 2rem 0;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--vert-emeraude);
+        }
+
+        h3 {
+            color: var(--vert-emeraude);
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h3 span {
+            font-size: 2.5rem;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: var(--vert-emeraude);
+        }
+
+        .timeline-item {
+            margin: 2rem 0;
+            position: relative;
+            width: 50%;
+            padding: 0 2rem;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+
+        .timeline-content {
+            background: var(--gris-clair);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-right: 4px solid var(--jaune-or);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            border-right: none;
+            border-left: 4px solid var(--jaune-or);
+        }
+
+        .timeline-date {
+            color: var(--rouge-action);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: linear-gradient(135deg, var(--blanc) 0%, var(--gris-clair) 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            border-top: 4px solid var(--jaune-or);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h4 {
+            color: var(--vert-emeraude);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Décret Highlight */
+        .decret-box {
+            background: linear-gradient(135deg, var(--vert-emeraude) 0%, var(--vert-fonce) 100%);
+            color: var(--blanc);
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .decret-box::after {
+            content: '✍️';
+            position: absolute;
+            right: -20px;
+            bottom: -20px;
+            font-size: 8rem;
+            opacity: 0.2;
+        }
+
+        .decret-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--jaune-or);
+            margin: 1rem 0;
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin: 1rem 0;
+            border: 2px solid var(--gris-clair);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background: var(--gris-clair);
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            color: var(--vert-fonce);
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #e5e7eb;
+        }
+
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--vert-emeraude);
+        }
+
+        .faq-item.active .faq-question::after {
+            content: '−';
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: var(--blanc);
+        }
+
+        .faq-answer-content {
+            padding: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+        }
+
+        /* Salary Simulator */
+        .simulator {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+            border: 3px solid var(--jaune-or);
+        }
+
+        .simulator h4 {
+            color: var(--vert-fonce);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .simulator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .simulator-item {
+            background: var(--blanc);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .simulator-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--vert-emeraude);
+        }
+
+        /* Sources */
+        .sources {
+            background: var(--gris-clair);
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+
+        .sources h4 {
+            color: var(--vert-fonce);
+            margin-bottom: 1rem;
+        }
+
+        .sources ul {
+            list-style: none;
+        }
+
+        .sources li {
+            margin: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .sources li::before {
+            content: '🔗';
+            position: absolute;
+            left: 0;
+        }
+
+        .sources a {
+            color: var(--vert-emeraude);
+            text-decoration: none;
+        }
+
+        .sources a:hover {
+            text-decoration: underline;
+        }
+
+        /* CTA */
+        .cta {
+            background: linear-gradient(135deg, var(--vert-emeraude) 0%, var(--vert-fonce) 100%);
+            color: var(--blanc);
+            text-align: center;
+            padding: 4rem 2rem;
+            border-radius: 16px;
+            margin-top: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></svg>');
+            background-size: 100px;
+            opacity: 0.3;
+        }
+
+        .cta h3 {
+            color: var(--blanc);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .cta p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--jaune-or);
+            color: var(--noir);
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 50px;
+                text-align: left !important;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+
+            .timeline-content {
+                border-right: none !important;
+                border-left: 4px solid var(--jaune-or) !important;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">🇸🇳</div>
+                <div class="title-marquee">
+                    <h1>L'ÉCOLE SÉNÉGALAISE AU SOMMET DE SA TRANSFORMATION • MINISTÈRE DE L'ÉDUCATION • SYNDICATS ENSEIGNANTS</h1>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#contexte">Contexte</a></li>
+                    <li><a href="#actualites">Actualités</a></li>
+                    <li><a href="#droits">Droits</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Flash Info -->
+    <div class="flash-info">
+        🚨 MERCREDI 4 FÉVRIER 2026 : SIGNATURE HISTORIQUE DES DÉCRETS D'APPLICATION 🚨
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-icon">✊</div>
+            <h2>Enseignants Décisionnaires :<br>La Fin de 50 Ans d'Injustice</h2>
+            <p class="hero-subtitle">La dignité retrouvée • L'égalité enfin actée • L'avenir assuré</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Contexte Historique -->
+        <section id="contexte" class="fade-in">
+            <h3><span>📚</span> Le Contexte Historique : Le "Pourquoi ?"</h3>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Années 1970</div>
+                        <h4>L'Héritage de l'ère Senghor</h4>
+                        <p>Création d'un système à deux vitesses : fonctionnaires vs décisionnaires. Les enseignants recrutés après 35 ans ou sans diplôme de titularisation initiale sont placés dans une catégorie distincte.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">50 Ans d'Attente</div>
+                        <h4>L'Injustice Structurelle</h4>
+                        <p>Même travail, mêmes qualifications, mais :<br>
+                        ❌ Pas d'avancement automatique<br>
+                        ❌ Barrières de carrière insurmontables<br>
+                        ❌ Retraite IPRES (faible) au lieu de FNR</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Octobre 2025</div>
+                        <h4>L'Ultimatum de l'ORS</h4>
+                        <p>Les organisations syndicales (G7, CUSEMS) lancent un ultimatum : régler la question des décisionnaires ou faire face à des actions de protestation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Actualité -->
+        <section id="actualites" class="fade-in">
+            <h3><span>📅</span> L'Actualité du 4 Février 2026 : La Signature Historique</h3>
+            
+            <div class="decret-box">
+                <div style="font-size: 1.2rem; margin-bottom: 0.5rem;">🖋️ Décret Signé par le Président</div>
+                <div class="decret-number">n° 2026-66</div>
+                <p style="font-size: 1.1rem;">Modifiant le décret 74-347 du 24 avril 1974</p>
+                <p style="margin-top: 1rem; font-style: italic;">"Enfin, la reconnaissance !"</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">🎯</div>
+                    <h4>Reclassement Immédiat</h4>
+                    <p>Les enseignants décisionnaires sont désormais reclassés dans les mêmes conditions que leurs collègues fonctionnaires. Fini la discrimination !</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <h4>Hiérarchisation Complète</h4>
+                    <p>Reconnaissance des agents par référence aux corps de fonctionnaires : Hiérarchie A, B, C, D et E. Chacun à sa juste place.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🏆</div>
+                    <h4>Vers la Fin du Conflit</h4>
+                    <p>Signal attendu par le G7 et le CUSEMS pour lever le boycott des évaluations qui paralysait les lycées depuis janvier 2026.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Points Techniques -->
+        <section id="droits" class="fade-in">
+            <h3><span>⚖️</span> Les Points Techniques : Ce qui Change pour Vous</h3>
+            
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">📈</div>
+                    <h4>Avancement de Carrière</h4>
+                    <p><strong>Correction des années perdues</strong> pour le calcul de l'ancienneté. Vos années de service sont enfin pleinement reconnues et comptabilisées pour votre avancement.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🛡️</div>
+                    <h4>Régime de Retraite</h4>
+                    <p><strong>Intégration dans le FNR</strong> (Fonds National de Retraite) au lieu de l'IPRES. Une pension de retraite digne et équitable pour tous les enseignants.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💰</div>
+                    <h4>Indemnités 2025</h4>
+                    <p><strong>Protocole de paiement validé</strong> pour les indemnités BFEM et Bac 2025. Les engagements financiers sont actés et seront honorés.</p>
+                </div>
+            </div>
+
+            <!-- Simulateur de Salaire -->
+            <div class="simulator">
+                <h4>💵 Impact sur Votre Bulletin de Salaire - Mars 2026</h4>
+                <p style="text-align: center; margin-bottom: 1rem; color: var(--gris);">Simulation basée sur les nouvelles grilles indiciaires</p>
+                
+                <div class="simulator-grid">
+                    <div class="simulator-item">
+                        <div>Ancien Indice</div>
+                        <div class="simulator-value" style="color: var(--gris); text-decoration: line-through;">420</div>
+                    </div>
+                    <div class="simulator-item">
+                        <div>Nouvel Indice</div>
+                        <div class="simulator-value">540</div>
+                    </div>
+                    <div class="simulator-item">
+                        <div>Augmentation</div>
+                        <div class="simulator-value" style="color: var(--vert-emeraude);">+28%</div>
+                    </div>
+                    <div class="simulator-item">
+                        <div>Nouveau Salaire Net Estimé</div>
+                        <div class="simulator-value" style="color: var(--jaune-or);">~285 000 FCFA</div>
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem; color: var(--gris);">
+                    *Estimation indicative. Le montant exact dépendra de votre classe d'intégration et de votre ancienneté revalorisée.
+                </p>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="fade-in">
+            <h3><span>❓</span> FAQ : Vos Questions sur le Décret 2026-66</h3>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Qu'est-ce qu'un "enseignant décisionnaire" exactement ?
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            Un enseignant décisionnaire est un agent contractuel recruté par décision administrative (et non par concours de la fonction publique), généralement après l'âge de 35 ans ou sans le diplôme de titularisation initiale requis à l'époque. Malgré des qualifications souvent équivalentes et le même travail quotidien, ils étaient exclus du statut de fonctionnaire et de ses avantages (avancement automatique, meilleure retraite).
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Quand verrai-je l'impact sur mon salaire (mars 2026) ?
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <strong>Immédiatement !</strong> Dès le bulletin de salaire de mars 2026, vous verrez :<br><br>
+                            1. <strong>Reclassement</strong> : Votre nouvel indice dans la hiérarchie fonctionnaire (A, B, C, D ou E)<br>
+                            2. <strong>Rappel</strong> : Le paiement des arriérés dus depuis la date d'effet du décret (rétroactivité)<br>
+                            3. <strong>Nouveau traitement indiciaire</strong> : Basé sur votre nouvelle échelle<br>
+                            4. <strong>Indemnités revalorisées</strong> : Les indemnités de correction, de responsabilité, etc., recalculées selon le nouveau statut<br><br>
+                            <em>Contactez votre DRH ou syndicat local pour connaître votre nouvelle classe exacte.</em>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Comment calculer mon nouvel indice et ma retraite ?
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <strong>Pour l'indice :</strong> Le décret établit une équivalence entre votre ancien échelon décisionnaire et le nouveau échelon fonctionnaire. Par exemple :<br>
+                            - Échelon 8 décisionnaire → Échelon 5 Classe C (indice 540)<br>
+                            - Échelon 12 décisionnaire → Échelon 8 Classe B (indice 620)<br><br>
+                            
+                            <strong>Pour la retraite :</strong> Vous êtes désormais affiliés au <strong>FNR</strong> (Fonds National de Retraite) qui offre :<br>
+                            - 2% du traitement indiciaire moyen des 3 meilleures années × nombre d'années de service<br>
+                            - Contre seulement 1,5% à l'IPRES pour les décisionnaires<br><br>
+                            
+                            <strong>Exemple :</strong> Avec 25 ans de service et un traitement moyen de 300 000 FCFA :<br>
+                            - Ancien calcul IPRES : ~112 500 FCFA/mois<br>
+                            - Nouveau calcul FNR : ~150 000 FCFA/mois<br>
+                            <strong>Gain : +33 500 FCFA mensuels à vie !</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Que dois-je faire pour activer ces droits ? Y a-t-il une démarche ?
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <strong>Bonne nouvelle : c'est automatique !</strong> Le décret s'applique d'office à tous les enseignants décisionnaires en service. Cependant, pour sécuriser vos droits :<br><br>
+                            1. <strong>Vérifiez votre fiche de paie de mars 2026</strong> : le code "DEC" (décisionnaire) doit disparaître au profit de "FONC" (fonctionnaire)<br>
+                            2. <strong>Demandez un arrêté de reclassement</strong> à votre inspection d'académie (document officiel prouvant votre nouveau statut)<br>
+                            3. <strong>Mettez à jour votre dossier IPRES/FNR</strong> : faites le transfert de vos cotisations vers le FNR auprès de la Caisse de Sécurité Sociale<br>
+                            4. <strong>Conservez tous les justificatifs</strong> : anciens contrats, fiches de paie antérieures (pour prouver l'ancienneté en cas de litige)<br><br>
+                            <strong>En cas de problème :</strong> Contactez immédiatement votre syndicat (SAMES, SUDES, etc.) ou le G7.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        Le boycott des évaluations est-il levé ?
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-content">
+                            <strong>Oui, le G7 et le CUSEMS ont annoncé la levée du boycott</strong> suite à la signature du décret le 4 février 2026. Les évaluations du BFEM et du Bac peuvent reprendre normalement.<br><br>
+                            Cependant, les syndicats restent vigilants sur :<br>
+                            - La publication effective des arrêtés individuels de reclassement<br>
+                            - Le paiement effectif des indemnités 2025 (BFEM/Bac)<br>
+                            - L'application correcte des nouvelles grilles salariales dès mars 2026<br><br>
+                            <strong>Prochaine étape :</strong> Une commission de suivi mixte (Administration + Syndicats) est créée pour veiller à l'application stricte du décret.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sources -->
+        <div class="sources fade-in">
+            <h4>📰 Sources et Références Officielles</h4>
+            <ul>
+                <li><a href="https://www.rts.sn" target="_blank">RTS.sn – "Enseignement : Les décisionnaires intégrés à la fonction publique"</a></li>
+                <li><a href="https://www.dakaractu.com" target="_blank">Dakaractu – "Réforme de la fonction publique : Nouveau décret n° 2026-66"</a></li>
+                <li><a href="https://www.aps.sn" target="_blank">APS – "Moustapha Guirassy : La question des décisionnaires est réglée"</a></li>
+                <li><strong>Document officiel :</strong> Décret n° 2026-66 du 4 février 2026 modifiant le décret n° 74-347 du 24 avril 1974 (Journal Officiel à consulter)</li>
+            </ul>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="cta fade-in">
+            <h3>🎉 La Dignité est Retrouvée !</h3>
+            <p>Collègues, après 50 ans de lutte, la justice est faite. Restez informés de vos nouveaux droits via cette plateforme. Ensemble, nous bâtissons l'école de demain.</p>
+            <a href="#faq" class="cta-button">Consulter Ma Situation →</a>
+        </div>
+    </div>
+
+    <script>
+        // Animation au scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Ferme tous les autres
+                document.querySelectorAll('.faq-item').forEach(faq => {
+                    faq.classList.remove('active');
+                });
+                
+                // Ouvre celui-ci si ce n'était pas déjà actif
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scroll pour les ancres
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
